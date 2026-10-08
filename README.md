@@ -13,13 +13,14 @@ npm run build     # type-check and build to dist/
 npm run preview   # serve the production build
 ```
 
-## What's included (phase 1: menu)
+## What's included (phases 1–2: menu & customization)
 
 - Menu of 12 pizzas with an SVG illustration, description, and small/medium/large prices
 - Category filter (Classics, Veggie, Meat lovers, Specialty) with counts
 - Veg-only toggle and search across names, descriptions and toppings
 - Bestseller and spicy badges, veg/non-veg indicator
-- **Select** button wired to an `onSelect` handler in `App.tsx` (shows a placeholder notice for now)
+- **Select** opens a customization dialog: size, crust (hand-tossed, thin, stuffed, gluten-free) and extra toppings (veg extras only for veg pizzas), with a quantity stepper and live price
+- **Add to order** collects `OrderItem`s in `App.tsx`, updates the header cart count and confirms with a toast
 
 ## Project structure
 
@@ -35,11 +36,12 @@ src/
     CategoryFilter.tsx
     PizzaCard.tsx
     PizzaArt.tsx           # generated SVG artwork
+    CustomizeDialog.tsx    # size / crust / extras / quantity picker
 ```
 
 ## Roadmap
 
-1. **Select & customize**: open a pizza, choose size, crust and extra toppings (the `toppings` and `prices` fields are already in the data model)
+1. ~~**Select & customize**~~: done — `CustomizeDialog` with size, crust (`CRUSTS`) and extra toppings (`EXTRA_TOPPINGS`)
 2. **Cart**: add, update quantity and remove items; persist in `localStorage`; enable the header cart button
 3. **Checkout**: delivery details form and order summary
 4. **Payment**: mock payment step, then a real provider once a backend exists

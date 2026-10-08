@@ -1,4 +1,4 @@
-import type { Pizza, PizzaCategory, PizzaSize } from '../types';
+import type { Crust, ExtraTopping, Pizza, PizzaCategory, PizzaSize } from '../types';
 
 export const CATEGORIES: { id: PizzaCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -15,6 +15,28 @@ export const SIZE_LABELS: Record<PizzaSize, string> = {
   medium: 'Medium 10"',
   large: 'Large 12"',
 };
+
+export const CRUSTS: Crust[] = [
+  { id: 'classic-hand', label: 'Classic hand-tossed', priceDelta: 0 },
+  { id: 'thin', label: 'Thin & crispy', priceDelta: 0 },
+  { id: 'stuffed', label: 'Cheese-stuffed crust', priceDelta: 2.5 },
+  { id: 'gluten-free', label: 'Gluten-free', priceDelta: 1.5 },
+];
+
+export const EXTRA_TOPPINGS: ExtraTopping[] = [
+  { id: 'extra-mozzarella', name: 'Extra mozzarella', price: 1.5, isVeg: true },
+  { id: 'mushrooms', name: 'Mushrooms', price: 1.0, isVeg: true },
+  { id: 'onions', name: 'Red onions', price: 0.75, isVeg: true },
+  { id: 'bell-peppers', name: 'Bell peppers', price: 1.0, isVeg: true },
+  { id: 'olives', name: 'Black olives', price: 1.0, isVeg: true },
+  { id: 'jalapenos', name: 'Jalapenos', price: 0.75, isVeg: true },
+  { id: 'corn', name: 'Sweet corn', price: 0.75, isVeg: true },
+  { id: 'pineapple', name: 'Pineapple', price: 1.0, isVeg: true },
+  { id: 'paneer', name: 'Paneer', price: 1.75, isVeg: true },
+  { id: 'pepperoni', name: 'Pepperoni', price: 1.75, isVeg: false },
+  { id: 'chicken', name: 'Grilled chicken', price: 2.0, isVeg: false },
+  { id: 'bacon', name: 'Crispy bacon', price: 2.0, isVeg: false },
+];
 
 export const PIZZAS: Pizza[] = [
   {
