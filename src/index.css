@@ -391,7 +391,185 @@ input {
   cursor: pointer;
 }
 
+/* Customize dialog */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(43, 33, 24, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 12px 48px rgba(43, 33, 24, 0.3);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 20px;
+  background: radial-gradient(circle at 50% 35%, #fff3e0, #fbe3c4);
+  text-align: center;
+}
+
+.dialog-media .pizza-art {
+  width: 130px;
+  height: 130px;
+}
+
+.dialog-media h2 {
+  margin: 4px 0 0;
+}
+
+.dialog-media p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dialog-options {
+  padding: 24px;
+}
+
+.dialog-options fieldset {
+  margin: 0 0 18px;
+  padding: 0;
+  border: none;
+}
+
+.dialog-options legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option-pill,
+.option-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.option-line {
+  justify-content: space-between;
+}
+
+.option-pill input,
+.option-line input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-active {
+  border-color: var(--brand);
+  background: #fdf0ee;
+}
+
+.option-pill strong,
+.option-line strong {
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+.option-pill:focus-within,
+.option-line:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--border);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qty button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qty span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
+  .dialog {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-media {
+    padding: 20px 16px 8px;
+  }
+
   .toolbar-right,
   .search {
     width: 100%;

@@ -1,4 +1,8 @@
-export default function Header() {
+interface Props {
+  itemCount: number;
+}
+
+export default function Header({ itemCount }: Props) {
   return (
     <header className="header">
       <div className="container header-inner">
@@ -11,7 +15,7 @@ export default function Header() {
             Menu
           </a>
           <button type="button" className="cart-button" disabled title="Cart coming soon">
-            Cart <span className="cart-count">0</span>
+            Cart <span className="cart-count">{itemCount}</span>
           </button>
         </nav>
       </div>
