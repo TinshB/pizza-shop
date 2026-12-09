@@ -119,6 +119,7 @@ input {
 
 /* Top sellers */
 .top-sellers {
+  scroll-margin-top: 80px;
   margin-bottom: 32px;
   padding: 20px;
   border: 1px solid var(--border);
