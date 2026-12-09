@@ -3,6 +3,7 @@ import { CATEGORIES, PIZZAS } from '../data/menu';
 import type { Pizza } from '../types';
 import CategoryFilter, { type CategoryFilterValue } from './CategoryFilter';
 import PizzaCard from './PizzaCard';
+import TopSellers from './TopSellers';
 
 interface Props {
   onSelect: (pizza: Pizza) => void;
@@ -42,6 +43,8 @@ export default function MenuPage({ onSelect }: Props) {
         <h1 id="menu-heading">Our Menu</h1>
         <p>Hand-stretched dough, slow-cooked sauce, baked fresh in a stone oven.</p>
       </div>
+
+      <TopSellers onSelect={onSelect} />
 
       <div className="toolbar">
         <CategoryFilter value={category} counts={counts} onChange={setCategory} />
