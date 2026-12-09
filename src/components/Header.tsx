@@ -11,6 +11,9 @@ export default function Header({ itemCount }: Props) {
           <span>Slice House</span>
         </a>
         <nav className="nav" aria-label="Main">
+          <a href="#top-sellers" className="nav-link">
+            Top sellers
+          </a>
           <a href="#menu" className="nav-link active">
             Menu
           </a>

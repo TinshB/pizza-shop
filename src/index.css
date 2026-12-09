@@ -117,6 +117,118 @@ input {
   color: var(--muted);
 }
 
+/* Top sellers */
+.top-sellers {
+  scroll-margin-top: 80px;
+  margin-bottom: 32px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #fff 0%, #fff4df 100%);
+  box-shadow: var(--shadow);
+}
+
+.top-sellers-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-sellers h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.top-sellers-note {
+  max-width: 340px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.top-seller-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.top-seller-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 18px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.top-seller-card .pizza-art {
+  width: 96px;
+  height: 96px;
+}
+
+.sales-rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.top-seller-info {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.top-seller-info h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.top-seller-info p {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.top-seller-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.top-seller-footer strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.top-seller-footer .btn-primary {
+  padding: 6px 14px;
+}
+
 /* Toolbar */
 .toolbar {
   display: flex;
@@ -559,6 +671,29 @@ input {
   min-width: 24px;
   text-align: center;
   font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .top-seller-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .top-sellers-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .top-sellers-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-seller-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {

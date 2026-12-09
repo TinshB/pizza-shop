@@ -15,6 +15,7 @@ npm run preview   # serve the production build
 
 ## What's included (phases 1–2: menu & customization)
 
+- Top-selling products section ranking the four most-ordered pizzas by monthly sales
 - Menu of 12 pizzas with an SVG illustration, description, and small/medium/large prices
 - Category filter (Classics, Veggie, Meat lovers, Specialty) with counts
 - Veg-only toggle and search across names, descriptions and toppings
@@ -33,6 +34,7 @@ src/
   components/
     Header.tsx             # brand, nav, cart placeholder
     MenuPage.tsx           # filters, search, grid
+    TopSellers.tsx         # ranked top-selling product shortcuts
     CategoryFilter.tsx
     PizzaCard.tsx
     PizzaArt.tsx           # generated SVG artwork
@@ -42,7 +44,8 @@ src/
 ## Roadmap
 
 1. ~~**Select & customize**~~: done — `CustomizeDialog` with size, crust (`CRUSTS`) and extra toppings (`EXTRA_TOPPINGS`)
-2. **Cart**: add, update quantity and remove items; persist in `localStorage`; enable the header cart button
-3. **Checkout**: delivery details form and order summary
-4. **Payment**: mock payment step, then a real provider once a backend exists
-5. **Backend**: replace `src/data/menu.ts` with an API
+2. ~~**Top sellers**~~: done — static sales ranking in `src/data/menu.ts`; replace with API-backed sales data when the backend exists
+3. **Cart**: add, update quantity and remove items; persist in `localStorage`; enable the header cart button
+4. **Checkout**: delivery details form and order summary
+5. **Payment**: mock payment step, then a real provider once a backend exists
+6. **Backend**: replace `src/data/menu.ts` with an API

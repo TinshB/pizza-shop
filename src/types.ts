@@ -36,6 +36,10 @@ export interface Pizza {
   isVeg: boolean;
   isSpicy?: boolean;
   isBestseller?: boolean;
+  /** Position in the top-selling products ranking, where 1 is most ordered. */
+  salesRank: number;
+  /** Static order volume used to rank products until sales data comes from the backend. */
+  unitsSoldLastMonth: number;
   /** Price per size. Small is the "from" price shown on the menu. */
   prices: Record<PizzaSize, number>;
   /** Default toppings; the customize step will let users add/remove these. */
