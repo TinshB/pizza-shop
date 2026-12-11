@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Header from './components/Header';
 import MenuPage from './components/MenuPage';
 import CustomizeDialog from './components/CustomizeDialog';
@@ -77,6 +77,8 @@ export default function App() {
     setOrder((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const closeCart = useCallback(() => setCartOpen(false), []);
+
   const editItem = (item: OrderItem) => {
     setCartOpen(false);
     setEditing(item);
@@ -102,7 +104,7 @@ export default function App() {
       {cartOpen && (
         <CartDrawer
           items={order}
-          onClose={() => setCartOpen(false)}
+          onClose={closeCart}
           onUpdateQuantity={updateQuantity}
           onRemove={removeItem}
           onEdit={editItem}
