@@ -36,8 +36,13 @@ export default function App() {
 
   useEffect(() => {
     const serializable = order.map(({ pizza, ...rest }) => ({ ...rest, pizzaId: pizza.id }));
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(serializable));
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(serializable));
+    } catch {
+      // Storage unavailable (private mode, blocked cookies, quota): cart still works in memory.
+    }
   }, [order]);
+
 
   const itemCount = order.reduce((sum, item) => sum + item.quantity, 0);
 
