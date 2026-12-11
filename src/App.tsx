@@ -43,6 +43,13 @@ export default function App() {
     }
   }, [order]);
 
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CART_STORAGE_KEY) setOrder(loadCart());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const itemCount = order.reduce((sum, item) => sum + item.quantity, 0);
 
