@@ -1,15 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import MenuPage from './components/MenuPage';
 import CustomizeDialog from './components/CustomizeDialog';
+import CartDrawer from './components/CartDrawer';
 import type { OrderItem, Pizza } from './types';
-import { SIZE_LABELS } from './data/menu';
+import { PIZZAS, SIZE_LABELS } from './data/menu';
 import { formatPrice } from './utils/format';
+
+const CART_STORAGE_KEY = 'slice-house-cart';
+
+function loadCart(): OrderItem[] {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Omit<OrderItem, 'pizza'>[] & { pizzaId?: string }[];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((entry) => {
+      const pizzaId = (entry as { pizzaId?: string }).pizzaId;
+      const pizza = PIZZAS.find((p) => p.id === pizzaId);
+      if (!pizza) return [];
+      const { pizzaId: _pizzaId, ...rest } = entry as OrderItem & { pizzaId?: string };
+      return [{ ...rest, pizza }];
+    });
+  } catch {
+    return [];
+  }
+}
 
 export default function App() {
   const [selected, setSelected] = useState<Pizza | null>(null);
-  const [order, setOrder] = useState<OrderItem[]>([]);
+  const [editing, setEditing] = useState<OrderItem | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [order, setOrder] = useState<OrderItem[]>(loadCart);
   const [added, setAdded] = useState<OrderItem | null>(null);
+
+  useEffect(() => {
+    const serializable = order.map(({ pizza, ...rest }) => ({ ...rest, pizzaId: pizza.id }));
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(serializable));
+  }, [order]);
 
   const itemCount = order.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -19,14 +47,54 @@ export default function App() {
     setAdded(item);
   };
 
+  const updateItem = (item: OrderItem) => {
+    setOrder((prev) => prev.map((existing) => (existing.id === item.id ? item : existing)));
+    setEditing(null);
+    setAdded(item);
+  };
+
+  const updateQuantity = (id: string, quantity: number) => {
+    if (quantity < 1) {
+      removeItem(id);
+      return;
+    }
+    setOrder((prev) => prev.map((item) => (item.id === id ? { ...item, quantity } : item)));
+  };
+
+  const removeItem = (id: string) => {
+    setOrder((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const editItem = (item: OrderItem) => {
+    setCartOpen(false);
+    setEditing(item);
+  };
+
   return (
     <>
-      <Header itemCount={itemCount} />
+      <Header itemCount={itemCount} onCartClick={() => setCartOpen(true)} />
       <main className="container">
         <MenuPage onSelect={setSelected} />
       </main>
       {selected && (
         <CustomizeDialog pizza={selected} onClose={() => setSelected(null)} onAdd={addToOrder} />
+      )}
+      {editing && (
+        <CustomizeDialog
+          pizza={editing.pizza}
+          editing={editing}
+          onClose={() => setEditing(null)}
+          onAdd={updateItem}
+        />
+      )}
+      {cartOpen && (
+        <CartDrawer
+          items={order}
+          onClose={() => setCartOpen(false)}
+          onUpdateQuantity={updateQuantity}
+          onRemove={removeItem}
+          onEdit={editItem}
+        />
       )}
       {added && (
         <div className="toast" role="status">

@@ -19,6 +19,8 @@ export interface ExtraTopping {
 }
 
 export interface OrderItem {
+  /** Unique id for this cart entry, so entries can be edited or removed. */
+  id: string;
   pizza: Pizza;
   size: PizzaSize;
   crust: CrustId;
