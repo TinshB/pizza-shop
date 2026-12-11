@@ -1,8 +1,9 @@
 interface Props {
   itemCount: number;
+  onCartClick: () => void;
 }
 
-export default function Header({ itemCount }: Props) {
+export default function Header({ itemCount, onCartClick }: Props) {
   return (
     <header className="header">
       <div className="container header-inner">
@@ -17,7 +18,7 @@ export default function Header({ itemCount }: Props) {
           <a href="#menu" className="nav-link active">
             Menu
           </a>
-          <button type="button" className="cart-button" disabled title="Cart coming soon">
+          <button type="button" className="cart-button" onClick={onCartClick}>
             Cart <span className="cart-count">{itemCount}</span>
           </button>
         </nav>

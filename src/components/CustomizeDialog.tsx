@@ -8,13 +8,15 @@ interface Props {
   pizza: Pizza;
   onClose: () => void;
   onAdd: (item: OrderItem) => void;
+  /** When set, the dialog edits this cart entry instead of creating a new one. */
+  editing?: OrderItem;
 }
 
-export default function CustomizeDialog({ pizza, onClose, onAdd }: Props) {
-  const [size, setSize] = useState<PizzaSize>('medium');
-  const [crust, setCrust] = useState<CrustId>('classic-hand');
-  const [extras, setExtras] = useState<Set<string>>(new Set());
-  const [quantity, setQuantity] = useState(1);
+export default function CustomizeDialog({ pizza, onClose, onAdd, editing }: Props) {
+  const [size, setSize] = useState<PizzaSize>(editing?.size ?? 'medium');
+  const [crust, setCrust] = useState<CrustId>(editing?.crust ?? 'classic-hand');
+  const [extras, setExtras] = useState<Set<string>>(new Set(editing?.extraToppings ?? []));
+  const [quantity, setQuantity] = useState(editing?.quantity ?? 1);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -55,7 +57,15 @@ export default function CustomizeDialog({ pizza, onClose, onAdd }: Props) {
   };
 
   const addToOrder = () => {
-    onAdd({ pizza, size, crust, extraToppings: [...extras], quantity, unitPrice });
+    onAdd({
+      id: editing?.id ?? crypto.randomUUID(),
+      pizza,
+      size,
+      crust,
+      extraToppings: [...extras],
+      quantity,
+      unitPrice,
+    });
   };
 
   return (
@@ -149,7 +159,7 @@ export default function CustomizeDialog({ pizza, onClose, onAdd }: Props) {
               </button>
             </div>
             <button type="button" className="btn-primary" onClick={addToOrder}>
-              Add to order · {formatPrice(unitPrice * quantity)}
+              {editing ? 'Update item' : 'Add to order'} · {formatPrice(unitPrice * quantity)}
             </button>
           </div>
         </div>
