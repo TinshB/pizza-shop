@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { CRUSTS, EXTRA_TOPPINGS, SIZE_LABELS } from '../data/menu';
 import type { OrderItem } from '../types';
 import { formatPrice } from '../utils/format';
@@ -13,15 +13,42 @@ interface Props {
 }
 
 export default function CartDrawer({ items, onClose, onUpdateQuantity, onRemove, onEdit }: Props) {
+  const drawerRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
+    const drawer = drawerRef.current;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    drawer?.querySelector<HTMLElement>('button')?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !drawer) return;
+      const focusable = drawer.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!drawer.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      previousFocus?.focus();
     };
   }, [onClose]);
 
@@ -36,6 +63,7 @@ export default function CartDrawer({ items, onClose, onUpdateQuantity, onRemove,
   return (
     <div className="dialog-overlay" onClick={onClose}>
       <aside
+        ref={drawerRef}
         className="cart-drawer"
         role="dialog"
         aria-modal="true"
